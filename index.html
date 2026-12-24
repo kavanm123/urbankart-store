@@ -1,364 +1,80 @@
 &lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;head&gt;
-    &lt;meta charset="UTF-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-    &lt;title&gt;UrbanKart - Demo Storefront&lt;/title&gt;
-    &lt;style&gt;
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            overflow: hidden;
-        }
-
-        header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 30px;
-            text-align: center;
-        }
-
-        header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-
-        .demo-notice {
-            background: #ff6b6b;
-            color: white;
-            padding: 15px;
-            text-align: center;
-            font-weight: bold;
-            font-size: 1.1rem;
-        }
-
-        .search-section {
-            padding: 20px;
-            background: #f8f9fa;
-            border-bottom: 2px solid #e9ecef;
-        }
-
-        .search-box {
-            width: 100%;
-            max-width: 500px;
-            margin: 0 auto;
-            display: block;
-            padding: 12px 20px;
-            font-size: 1rem;
-            border: 2px solid #667eea;
-            border-radius: 25px;
-            outline: none;
-            transition: all 0.3s;
-        }
-
-        .search-box:focus {
-            box-shadow: 0 0 15px rgba(102, 126, 234, 0.4);
-        }
-
-        .cart-section {
-            padding: 20px;
-            background: #e8f5e9;
-            border-bottom: 2px solid #c8e6c9;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .cart-info {
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: #2e7d32;
-        }
-
-        .cart-total {
-            font-size: 1.5rem;
-            color: #1b5e20;
-        }
-
-        .category-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            padding: 20px;
-            background: #f8f9fa;
-            justify-content: center;
-        }
-
-        .category-tab {
-            padding: 10px 25px;
-            background: white;
-            border: 2px solid #667eea;
-            border-radius: 25px;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-weight: 600;
-            color: #667eea;
-        }
-
-        .category-tab:hover,
-        .category-tab.active {
-            background: #667eea;
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 25px;
-            padding: 30px;
-        }
-
-        .product-card {
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            overflow: hidden;
-            transition: all 0.3s;
-        }
-
-        .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-
-        .product-image {
-            width: 100%;
-            height: 200px;
-            background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 4rem;
-        }
-
-        .product-info {
-            padding: 20px;
-        }
-
-        .product-name {
-            font-size: 1.2rem;
-            font-weight: bold;
-            margin-bottom: 8px;
-            color: #333;
-        }
-
-        .product-category {
-            display: inline-block;
-            padding: 4px 12px;
-            background: #e3f2fd;
-            color: #1976d2;
-            border-radius: 12px;
-            font-size: 0.85rem;
-            margin-bottom: 10px;
-        }
-
-        .product-price {
-            font-size: 1.5rem;
-            color: #667eea;
-            font-weight: bold;
-            margin-bottom: 15px;
-        }
-
-        .add-to-cart-btn {
-            width: 100%;
-            padding: 12px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .add-to-cart-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-        }
-
-        footer {
-            background: #333;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
-
-        @media (max-width: 768px) {
-            header h1 {
-                font-size: 1.8rem;
-            }
-
-            .products-grid {
-                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-                gap: 15px;
-                padding: 15px;
-            }
-
-            .cart-section {
-                flex-direction: column;
-                gap: 10px;
-                text-align: center;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .products-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .category-tabs {
-                gap: 5px;
-            }
-
-            .category-tab {
-                padding: 8px 15px;
-                font-size: 0.9rem;
-            }
-        }
-    &lt;/style&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;meta name="theme-color" content="#667eea"&gt;
+&lt;link rel="manifest" href="./manifest.webmanifest"&gt;
+&lt;title&gt;UrbanKart&lt;/title&gt;
+&lt;style&gt;
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,sans-serif;background:#f5f5f5}
+header{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header h1{font-size:1.5rem}
+#demo{background:#ff6b35;color:#fff;text-align:center;padding:8px;font-weight:bold}
+#cart-info{background:rgba(255,255,255,.2);padding:8px 16px;border-radius:8px;cursor:pointer}
+.search-bar{padding:12px 20px;background:#fff;display:flex;gap:8px;flex-wrap:wrap}
+.search-bar input{flex:1;min-width:200px;padding:8px 12px;border:2px solid #667eea;border-radius:6px;font-size:1rem}
+.filters{display:flex;gap:6px;padding:8px 20px;flex-wrap:wrap}
+.filters button{padding:6px 14px;border:2px solid #667eea;background:#fff;color:#667eea;border-radius:20px;cursor:pointer;font-size:.85rem}
+.filters button.active{background:#667eea;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;padding:16px 20px}
+.card{background:#fff;border-radius:10px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card .emoji{font-size:3rem;margin:8px 0}
+.card .name{font-weight:bold;margin:4px 0}
+.card .price{color:#667eea;font-size:1.1rem;margin:4px 0}
+.card button{background:#667eea;color:#fff;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;margin-top:8px}
+.card button:hover{background:#5a6fd6}
+&lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
-    &lt;div class="container"&gt;
-        &lt;header&gt;
-            &lt;h1&gt;🛍️ UrbanKart&lt;/h1&gt;
-            &lt;p&gt;Your One-Stop Shopping Destination&lt;/p&gt;
-        &lt;/header&gt;
-
-        &lt;div class="demo-notice"&gt;
-            ⚠️ DEMO MODE ONLY - Payments are NOT enabled. This is a demonstration storefront.
-        &lt;/div&gt;
-
-        &lt;div class="search-section"&gt;
-            &lt;input type="text" class="search-box" id="searchInput" placeholder="Search products..."&gt;
-        &lt;/div&gt;
-
-        &lt;div class="cart-section"&gt;
-            &lt;div class="cart-info"&gt;
-                🛒 Cart Items: &lt;span id="cartCount"&gt;0&lt;/span&gt;
-            &lt;/div&gt;
-            &lt;div class="cart-total"&gt;
-                Total: $&lt;span id="cartTotal"&gt;0.00&lt;/span&gt;
-            &lt;/div&gt;
-        &lt;/div&gt;
-
-        &lt;div class="category-tabs"&gt;
-            &lt;div class="category-tab active" data-category="all"&gt;All Products&lt;/div&gt;
-            &lt;div class="category-tab" data-category="fashion"&gt;Fashion&lt;/div&gt;
-            &lt;div class="category-tab" data-category="electronics"&gt;Electronics&lt;/div&gt;
-            &lt;div class="category-tab" data-category="home"&gt;Home&lt;/div&gt;
-            &lt;div class="category-tab" data-category="beauty"&gt;Beauty&lt;/div&gt;
-            &lt;div class="category-tab" data-category="accessories"&gt;Accessories&lt;/div&gt;
-        &lt;/div&gt;
-
-        &lt;div class="products-grid" id="productsGrid"&gt;
-        &lt;/div&gt;
-
-        &lt;footer&gt;
-            &lt;p&gt;&amp;copy; 2024 UrbanKart Demo Storefront. All payments are for demonstration purposes only.&lt;/p&gt;
-        &lt;/footer&gt;
-    &lt;/div&gt;
-
-    &lt;script&gt;
-        const products = [
-            { id: 1, name: 'Classic Denim Jacket', category: 'fashion', price: 79.99, emoji: '🧥' },
-            { id: 2, name: 'Summer Floral Dress', category: 'fashion', price: 49.99, emoji: '👗' },
-            { id: 3, name: 'Wireless Headphones', category: 'electronics', price: 129.99, emoji: '🎧' },
-            { id: 4, name: 'Smart Watch Pro', category: 'electronics', price: 299.99, emoji: '⌚' },
-            { id: 5, name: 'Ceramic Dinner Set', category: 'home', price: 89.99, emoji: '🍽️' },
-            { id: 6, name: 'Cozy Throw Blanket', category: 'home', price: 39.99, emoji: '🛋️' },
-            { id: 7, name: 'Luxury Face Cream', category: 'beauty', price: 59.99, emoji: '✨' },
-            { id: 8, name: 'Vitamin C Serum', category: 'beauty', price: 34.99, emoji: '💧' },
-            { id: 9, name: 'Leather Crossbody Bag', category: 'accessories', price: 119.99, emoji: '👜' },
-            { id: 10, name: 'Aviator Sunglasses', category: 'accessories', price: 89.99, emoji: '🕶️' },
-            { id: 11, name: 'Running Sneakers', category: 'fashion', price: 99.99, emoji: '👟' },
-            { id: 12, name: 'Bluetooth Speaker', category: 'electronics', price: 79.99, emoji: '🔊' },
-            { id: 13, name: 'Scented Candle Set', category: 'home', price: 24.99, emoji: '🕯️' },
-            { id: 14, name: 'Makeup Brush Set', category: 'beauty', price: 44.99, emoji: '💄' },
-            { id: 15, name: 'Silver Bracelet', category: 'accessories', price: 69.99, emoji: '💍' }
-        ];
-
-        let cart = [];
-        let currentCategory = 'all';
-        let searchTerm = '';
-
-        function renderProducts() {
-            const grid = document.getElementById('productsGrid');
-            let filtered = products;
-
-            if (currentCategory !== 'all') {
-                filtered = filtered.filter(p =&gt; p.category === currentCategory);
-            }
-
-            if (searchTerm) {
- filtered = filtered.filter(p =&gt;
-                    p.name.toLowerCase().includes(searchTerm.toLowerCase())
-                );
-            }
-
- grid.innerHTML = filtered.map(product =&gt; `
-                &lt;div class="product-card"&gt;
-                    &lt;div class="product-image"&gt;${product.emoji}&lt;/div&gt;
-                    &lt;div class="product-info"&gt;
-                        &lt;div class="product-name"&gt;${product.name}&lt;/div&gt;
-                        &lt;div class="product-category"&gt;${product.category}&lt;/div&gt;
-                        &lt;div class="product-price"&gt;$${product.price.toFixed(2)}&lt;/div&gt;
-                        &lt;button class="add-to-cart-btn" onclick="addToCart(${product.id})"&gt;
-                            Add to Cart
-                        &lt;/button&gt;
-                    &lt;/div&gt;
-                &lt;/div&gt;
-            `).join('');
-        }
-
-        function addToCart(productId) {
- const product = products.find(p =&gt; p.id === productId);
-            if (product) {
-                cart.push(product);
-                updateCart();
-                alert(`${product.name} added to cart! (Demo only - no real payment)`);
-            }
-        }
-
-        function updateCart() {
-            document.getElementById('cartCount').textContent = cart.length;
- const total = cart.reduce((sum, item) =&gt; sum + item.price, 0);
-            document.getElementById('cartTotal').textContent = total.toFixed(2);
-        }
-
- document.querySelectorAll('.category-tab').forEach(tab =&gt; {
-            tab.addEventListener('click', function() {
- document.querySelectorAll('.category-tab').forEach(t =&gt; t.classList.remove('active'));
-                this.classList.add('active');
-                currentCategory = this.dataset.category;
-                renderProducts();
-            });
-        });
-
-        document.getElementById('searchInput').addEventListener('input', function(e) {
-            searchTerm = e.target.value;
-            renderProducts();
-        });
-
-        renderProducts();
-    &lt;/script&gt;
+&lt;header&gt;&lt;h1&gt;🛒 UrbanKart&lt;/h1&gt;&lt;div id="cart-info"&gt;Cart: &lt;span id="cart-count"&gt;0&lt;/span&gt; items | Total: ₹&lt;span id="cart-total"&gt;0&lt;/span&gt;&lt;/div&gt;&lt;/header&gt;
+&lt;div id="demo"&gt;⚠ DEMO MODE — Payments are not enabled&lt;/div&gt;
+&lt;div class="search-bar"&gt;&lt;input type="text" id="search" placeholder="Search products..." oninput="filterProducts()"&gt;&lt;/div&gt;
+&lt;div class="filters" id="filters"&gt;
+&lt;button class="active" onclick="setCat('All',this)"&gt;All&lt;/button&gt;
+&lt;button onclick="setCat('Fashion',this)"&gt;Fashion&lt;/button&gt;
+&lt;button onclick="setCat('Electronics',this)"&gt;Electronics&lt;/button&gt;
+&lt;button onclick="setCat('Home',this)"&gt;Home&lt;/button&gt;
+&lt;button onclick="setCat('Beauty',this)"&gt;Beauty&lt;/button&gt;
+&lt;button onclick="setCat('Accessories',this)"&gt;Accessories&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class="grid" id="grid"&gt;&lt;/div&gt;
+&lt;script&gt;
+var products=[
+{name:"Cotton T-Shirt",cat:"Fashion",price:499,emoji:"👕"},
+{name:"Denim Jeans",cat:"Fashion",price:1299,emoji:"👖"},
+{name:"Sneakers",cat:"Fashion",price:2499,emoji:"👟"},
+{name:"Smartphone X",cat:"Electronics",price:15999,emoji:"📱"},
+{name:"Wireless Earbuds",cat:"Electronics",price:2999,emoji:"🎧"},
+{name:"Laptop Pro",cat:"Electronics",price:49999,emoji:"💻"},
+{name:"Table Lamp",cat:"Home",price:899,emoji:"💡"},
+{name:"Cushion Set",cat:"Home",price:699,emoji:"🛋️"},
+{name:"Wall Clock",cat:"Home",price:1199,emoji:"🕐"},
+{name:"Face Cream",cat:"Beauty",price:599,emoji:"🧴"},
+{name:"Lipstick Set",cat:"Beauty",price:799,emoji:"💄"},
+{name:"Perfume",cat:"Beauty",price:1999,emoji:"🌸"},
+{name:"Sunglasses",cat:"Accessories",price:1499,emoji:"🕶️"},
+{name:"Watch Classic",cat:"Accessories",price:3499,emoji:"⌚"},
+{name:"Backpack",cat:"Accessories",price:1799,emoji:"🎒"}
+];
+var cart={count:0,total:0},curCat="All";
+function render(){
+var q=document.getElementById("search").value.toLowerCase(),g=document.getElementById("grid");
+g.innerHTML="";
+products.forEach(function(p,i){
+if(curCat!=="All"&amp;&amp;p.cat!==curCat)return;
+if(q&amp;&amp;!p.name.toLowerCase().includes(q))return;
+var d=document.createElement("div");d.className="card";
+d.innerHTML='&lt;div class="emoji"&gt;'+p.emoji+'&lt;/div&gt;&lt;div class="name"&gt;'+p.name+'&lt;/div&gt;&lt;div class="price"&gt;₹'+p.price+'&lt;/div&gt;&lt;button onclick="addToCart('+i+')"&gt;Add to Cart&lt;/button&gt;';
+g.appendChild(d);
+});
+}
+function addToCart(i){cart.count++;cart.total+=products[i].price;document.getElementById("cart-count").textContent=cart.count;document.getElementById("cart-total").textContent=cart.total;render();}
+function setCat(c,btn){curCat=c;document.querySelectorAll(".filters button").forEach(function(b){b.classList.remove("active")});btn.classList.add("active");render();}
+function filterProducts(){render();}
+render();
+window.addEventListener("load",function(){if("serviceWorker" in navigator){navigator.serviceWorker.register("./service-worker.js");}});
+&lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;
